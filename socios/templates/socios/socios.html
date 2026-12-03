@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<h2>Socios</h2>
+
+<a href="{% url 'crear_socio' %}">Registrar socio</a>
+
+{% for socio in socios %}
+    <p>
+        {{ socio.nombre }} - {{ socio.documento }}
+
+        <a href="{% url 'editar_socio' socio.id %}">Editar</a>
+        <a href="{% url 'eliminar_socio' socio.id %}">Eliminar</a>
+    </p>
+{% empty %}
+    <p>No hay socios registrados.</p>
+{% endfor %}
+
+{% endblock %}

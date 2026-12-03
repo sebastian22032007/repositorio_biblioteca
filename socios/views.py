@@ -1,3 +1,6 @@
 from django.shortcuts import render
+from .models import Socio
 
-# Create your views here.
+def listar_socios(request):
+    socios = Socio.objects.all()
+    return render(request, 'socios/socios.html', {'socios': socios})

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<h2>Préstamos</h2>
+
+<a href="{% url 'crear_prestamo' %}">Registrar préstamo</a>
+
+{% for prestamo in prestamos %}
+    <p>
+        {{ prestamo.socio.nombre }} -
+        {{ prestamo.libro.titulo }} -
+        {{ prestamo.fecha_prestamo|date:"d/m/Y" }}
+
+        <a href="{% url 'editar_prestamo' prestamo.id %}">Editar</a>
+        <a href="{% url 'eliminar_prestamo' prestamo.id %}">Eliminar</a>
+    </p>
+{% empty %}
+    <p>No hay préstamos registrados.</p>
+{% endfor %}
+
+{% endblock %}

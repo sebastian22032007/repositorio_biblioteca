@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<h2>Autores</h2>
+
+<a href="{% url 'crear_autor' %}">Registrar autor</a>
+
+{% for autor in autores %}
+    <p>
+        {{ autor.nombre }} - {{ autor.nacionalidad }}
+
+        <a href="{% url 'editar_autor' autor.id %}">Editar</a>
+        <a href="{% url 'eliminar_autor' autor.id %}">Eliminar</a>
+    </p>
+{% empty %}
+    <p>No hay autores registrados.</p>
+{% endfor %}
+
+{% endblock %}

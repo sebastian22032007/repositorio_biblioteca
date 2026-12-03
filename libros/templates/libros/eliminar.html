@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<h2>Eliminar registro</h2>
+
+<p>¿Deseas eliminar {{ objeto }}?</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Eliminar</button>
+</form>
+
+{% endblock %}
